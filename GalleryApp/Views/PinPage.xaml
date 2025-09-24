@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="GalleryApp.Views.PinPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:GalleryApp.Views"
+             Title="Вход">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
+
+            <Label Text="{Binding PromptText}" 
+                   FontSize="18" 
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="PinEntry" 
+                   Text="{Binding Pin}" 
+                   IsPassword="True" 
+                   MaxLength="4" 
+                   Keyboard="Numeric"
+                   HorizontalOptions="Center"
+                   WidthRequest="150"
+                   TextChanged="OnPinTextChanged"/>
+
+            <Label Text="{Binding ErrorMessage}" 
+                   TextColor="Red" 
+                   IsVisible="{Binding HasError}"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="Подтвердить" 
+                    Command="{Binding ConfirmCommand}"
+                    IsEnabled="{Binding IsPinComplete}"
+                    HorizontalOptions="Center"
+                    WidthRequest="150"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

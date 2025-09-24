@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="GalleryApp.Views.GalleryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Галерея">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Список изображений -->
+        <CollectionView x:Name="ImagesCollection"
+                        ItemsSource="{Binding Images}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedImage}"
+                        Grid.Row="0">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="5" HeightRequest="200">
+                        <Border Stroke="Transparent"
+                                StrokeShape="RoundRectangle 10"
+                                Background="Transparent">
+                            <Grid>
+                                <Image Source="{Binding Thumbnail}" 
+                                       Aspect="AspectFill" />
+                                <BoxView BackgroundColor="Black" 
+                                         Opacity="0.6" />
+                                <Label Text="{Binding FileName}" 
+                                       TextColor="White" 
+                                       FontSize="12"
+                                       VerticalOptions="End"
+                                       Margin="10"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- Кнопки управления -->
+        <Grid ColumnDefinitions="*,*" Padding="20" Grid.Row="1">
+            <Button Text="Открыть" 
+                    Command="{Binding OpenImageCommand}"
+                    IsEnabled="{Binding HasSelection}"
+                    Grid.Column="0"
+                    Margin="0,0,10,0"/>
+
+            <Button Text="Удалить" 
+                    Command="{Binding DeleteImageCommand}"
+                    IsEnabled="{Binding HasSelection}"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    Grid.Column="1"
+                    Margin="10,0,0,0"/>
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
